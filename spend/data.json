@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T21:39:08Z",
-  "displayTime": "3 декабря 2026, 01:39 (Тбилиси)",
+  "generatedAt": "2026-12-04T01:07:23Z",
+  "displayTime": "4 декабря 2026, 05:07 (Тбилиси)",
   "window": {
     "hours": 168,
     "start": "2026-10-31T09:03:35Z",
@@ -180,24 +180,24 @@
     "billing": {
       "status": "invoice",
       "source": "customer.currentUsage",
-      "currentUsd": 7.9861,
+      "currentUsd": 8.4642,
       "creditBalanceUsd": 0.0,
       "softLimitUsd": null,
       "hardLimitUsd": null,
       "progressTargetUsd": 20.0,
-      "detail": "за период, 40% от $20",
+      "detail": "за период, 42% от $20",
       "period": {
         "start": "2026-11-09T16:14:59.000Z",
         "end": "2026-12-09T16:14:59.000Z"
       },
       "months": {
         "current": {
-          "sm-tracker": 0.0285,
-          "vintage": 0.1735,
-          "travels-history": 0.1432,
-          "generous-kindness": 0.1309,
-          "doska": 0.1358,
-          "clank": 0.1547
+          "sm-tracker": 0.0388,
+          "vintage": 0.2884,
+          "travels-history": 0.2399,
+          "generous-kindness": 0.214,
+          "doska": 0.2166,
+          "clank": 0.2434
         },
         "previous": {
           "sm-tracker": 0.3374,
@@ -257,28 +257,28 @@
       "allocation": "memory-share",
       "projects": [
         {
-          "name": "clank",
-          "usd": 1.9267
+          "name": "vintage",
+          "usd": 2.0405
         },
         {
-          "name": "vintage",
-          "usd": 1.9196
+          "name": "clank",
+          "usd": 2.0164
         },
         {
           "name": "travels-history",
-          "usd": 1.6579
+          "usd": 1.7557
         },
         {
           "name": "generous-kindness",
-          "usd": 1.5898
+          "usd": 1.6763
         },
         {
           "name": "doska",
-          "usd": 0.6449
+          "usd": 0.7209
         },
         {
           "name": "sm-tracker",
-          "usd": 0.2474
+          "usd": 0.2546
         }
       ]
     }
@@ -286,7 +286,7 @@
   "openai": {
     "status": "invoice",
     "source": "organization.costs",
-    "totalUsd": 2.0099,
+    "totalUsd": 2.1689,
     "limitUsd": 10.0,
     "periodStart": "2026-12-01",
     "periodEnd": "2027-01-01",
@@ -298,13 +298,21 @@
       {
         "date": "2026-12-02",
         "usd": 0.5643
+      },
+      {
+        "date": "2026-12-03",
+        "usd": 0.1534
+      },
+      {
+        "date": "2026-12-04",
+        "usd": 0.0056
       }
     ],
     "months": {
       "current": {
-        "generous-kindness": 0.0505,
-        "sm-tracker": 1.3951,
-        "Не привязано": 0.5643
+        "generous-kindness": 0.2379,
+        "sm-tracker": 1.9255,
+        "Не привязано": 0.0055
       },
       "previous": {
         "sm-tracker": 9.9787,
@@ -326,15 +334,15 @@
   "cursor": {
     "status": "invoice",
     "source": "dashboard.current-period",
-    "spentUsd": 452.43,
+    "spentUsd": 34.75,
     "includedUsd": 20.0,
     "limitUsd": 20.0,
-    "modelsPercent": 97.97333333333333,
-    "otherPercent": 100.0,
-    "onDemandUsd": 10.53,
+    "modelsPercent": 7.711111111111111,
+    "otherPercent": 0.4444444444444444,
+    "onDemandUsd": 0,
     "onDemandLimitUsd": 10.0,
-    "cycleStart": "1793696910000",
-    "cycleEnd": "1796288910000",
+    "cycleStart": "1796288910000",
+    "cycleEnd": "1798967310000",
     "detail": "лимиты периода"
   },
   "updatedBy": "github-actions",
@@ -344,36 +352,36 @@
     "projects": [
       {
         "name": "sm-tracker",
-        "current": 1.4236,
+        "current": 1.9643,
         "previous": 10.3161,
         "railway": {
-          "current": 0.0285,
+          "current": 0.0388,
           "previous": 0.3374
         },
         "openai": {
-          "current": 1.3951,
+          "current": 1.9255,
           "previous": 9.9787
         }
       },
       {
         "name": "generous-kindness",
-        "current": 0.1814,
+        "current": 0.4519,
         "previous": 4.3767,
         "railway": {
-          "current": 0.1309,
+          "current": 0.214,
           "previous": 2.0541
         },
         "openai": {
-          "current": 0.0505,
+          "current": 0.2379,
           "previous": 2.3226
         }
       },
       {
         "name": "vintage",
-        "current": 0.1735,
+        "current": 0.2884,
         "previous": 2.4897,
         "railway": {
-          "current": 0.1735,
+          "current": 0.2884,
           "previous": 2.4878
         },
         "openai": {
@@ -383,10 +391,10 @@
       },
       {
         "name": "travels-history",
-        "current": 0.1432,
+        "current": 0.2399,
         "previous": 2.0922,
         "railway": {
-          "current": 0.1432,
+          "current": 0.2399,
           "previous": 2.0922
         },
         "openai": {
@@ -396,10 +404,10 @@
       },
       {
         "name": "clank",
-        "current": 0.1547,
+        "current": 0.2434,
         "previous": 1.8453,
         "railway": {
-          "current": 0.1547,
+          "current": 0.2434,
           "previous": 1.8409
         },
         "openai": {
@@ -409,10 +417,10 @@
       },
       {
         "name": "doska",
-        "current": 0.1358,
+        "current": 0.2166,
         "previous": 0.3421,
         "railway": {
-          "current": 0.1358,
+          "current": 0.2166,
           "previous": 0.3421
         },
         "openai": {
@@ -422,14 +430,14 @@
       },
       {
         "name": "Не привязано",
-        "current": 0.5643,
+        "current": 0.0055,
         "previous": 0.0,
         "railway": {
           "current": 0.0,
           "previous": 0.0
         },
         "openai": {
-          "current": 0.5643,
+          "current": 0.0055,
           "previous": 0.0
         }
       }
@@ -441,8 +449,8 @@
       "service": "pipeline",
       "railwayWeek": 0.6898,
       "railwayDay": 0.0909,
-      "openaiWeek": 6.3994,
-      "openaiDay": 1.3951
+      "openaiWeek": 6.3933,
+      "openaiDay": 0.0126
     },
     {
       "project": "vintage",
@@ -465,8 +473,8 @@
       "service": "42bot",
       "railwayWeek": 0.2266,
       "railwayDay": 0.0331,
-      "openaiWeek": 0.7262,
-      "openaiDay": 0.0505
+      "openaiWeek": 0.8691,
+      "openaiDay": 0.1409
     },
     {
       "project": "generous-kindness",
