@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T19:50:43Z",
-  "displayTime": "19 декабря 2026, 23:50 (Тбилиси)",
+  "generatedAt": "2026-12-19T23:03:28Z",
+  "displayTime": "20 декабря 2026, 03:03 (Тбилиси)",
   "window": {
     "hours": 168,
     "start": "2026-10-31T09:03:35Z",
@@ -180,7 +180,7 @@
     "billing": {
       "status": "invoice",
       "source": "customer.currentUsage",
-      "currentUsd": 4.196,
+      "currentUsd": 4.254,
       "creditBalanceUsd": 0.0,
       "softLimitUsd": null,
       "hardLimitUsd": null,
@@ -192,12 +192,12 @@
       },
       "months": {
         "current": {
-          "sm-tracker": 0.1827,
-          "vintage": 1.6819,
-          "travels-history": 1.4479,
-          "generous-kindness": 1.5223,
-          "doska": 1.2596,
-          "clank": 1.5906
+          "sm-tracker": 0.185,
+          "vintage": 1.6939,
+          "travels-history": 1.4577,
+          "generous-kindness": 1.5342,
+          "doska": 1.2687,
+          "clank": 1.6035
         },
         "previous": {
           "sm-tracker": 0.3374,
@@ -258,27 +258,27 @@
       "projects": [
         {
           "name": "vintage",
-          "usd": 0.9072
+          "usd": 0.9189
         },
         {
           "name": "generous-kindness",
-          "usd": 0.9003
+          "usd": 0.9133
         },
         {
           "name": "clank",
-          "usd": 0.8616
+          "usd": 0.8741
         },
         {
           "name": "travels-history",
-          "usd": 0.7783
+          "usd": 0.788
         },
         {
           "name": "doska",
-          "usd": 0.6657
+          "usd": 0.6747
         },
         {
           "name": "sm-tracker",
-          "usd": 0.083
+          "usd": 0.0851
         }
       ]
     }
@@ -286,7 +286,7 @@
   "openai": {
     "status": "invoice",
     "source": "organization.costs",
-    "totalUsd": 3.713,
+    "totalUsd": 3.7162,
     "limitUsd": 10.0,
     "periodStart": "2026-12-01",
     "periodEnd": "2027-01-01",
@@ -365,7 +365,7 @@
       },
       {
         "date": "2026-12-19",
-        "usd": 0.087
+        "usd": 0.0902
       }
     ],
     "months": {
@@ -373,7 +373,7 @@
         "generous-kindness": 1.4659,
         "sm-tracker": 2.1573,
         "clank": 0.003,
-        "Не привязано": 0.0868
+        "Не привязано": 0.09
       },
       "previous": {
         "sm-tracker": 9.9787,
@@ -395,10 +395,10 @@
   "cursor": {
     "status": "invoice",
     "source": "dashboard.current-period",
-    "spentUsd": 194.21,
+    "spentUsd": 195.0,
     "includedUsd": 20.0,
     "limitUsd": 20.0,
-    "modelsPercent": 35.67777777777778,
+    "modelsPercent": 35.824074074074076,
     "otherPercent": 13.777777777777779,
     "onDemandUsd": 0,
     "onDemandLimitUsd": 10.0,
@@ -413,10 +413,10 @@
     "projects": [
       {
         "name": "sm-tracker",
-        "current": 2.34,
+        "current": 2.3423,
         "previous": 10.3161,
         "railway": {
-          "current": 0.1827,
+          "current": 0.185,
           "previous": 0.3374
         },
         "openai": {
@@ -426,10 +426,10 @@
       },
       {
         "name": "generous-kindness",
-        "current": 2.9882,
+        "current": 3.0001,
         "previous": 4.3767,
         "railway": {
-          "current": 1.5223,
+          "current": 1.5342,
           "previous": 2.0541
         },
         "openai": {
@@ -439,10 +439,10 @@
       },
       {
         "name": "vintage",
-        "current": 1.6819,
+        "current": 1.6939,
         "previous": 2.4897,
         "railway": {
-          "current": 1.6819,
+          "current": 1.6939,
           "previous": 2.4878
         },
         "openai": {
@@ -452,10 +452,10 @@
       },
       {
         "name": "travels-history",
-        "current": 1.4479,
+        "current": 1.4577,
         "previous": 2.0922,
         "railway": {
-          "current": 1.4479,
+          "current": 1.4577,
           "previous": 2.0922
         },
         "openai": {
@@ -465,10 +465,10 @@
       },
       {
         "name": "clank",
-        "current": 1.5936,
+        "current": 1.6065,
         "previous": 1.8453,
         "railway": {
-          "current": 1.5906,
+          "current": 1.6035,
           "previous": 1.8409
         },
         "openai": {
@@ -478,10 +478,10 @@
       },
       {
         "name": "doska",
-        "current": 1.2596,
+        "current": 1.2687,
         "previous": 0.3421,
         "railway": {
-          "current": 1.2596,
+          "current": 1.2687,
           "previous": 0.3421
         },
         "openai": {
@@ -491,14 +491,14 @@
       },
       {
         "name": "Не привязано",
-        "current": 0.0868,
+        "current": 0.09,
         "previous": 0.0,
         "railway": {
           "current": 0.0,
           "previous": 0.0
         },
         "openai": {
-          "current": 0.0868,
+          "current": 0.09,
           "previous": 0.0
         }
       }
