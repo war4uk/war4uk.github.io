@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainbow Dash · 2026 · что хорошего мы сделали</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-snap-type: y mandatory; background: #050714; }
+  body { font-family: Manrope, "Avenir Next", "Segoe UI", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  section { height: 100vh; display: flex; align-items: center; justify-content: center; scroll-snap-align: start; }
+  .card {
+    --a: #7c5cff; --b: #ff5fa2; --c: #ffb347;
+    width: min(96vw, calc(96vh * 9 / 16)); aspect-ratio: 9 / 16;
+    container-type: inline-size; position: relative; overflow: hidden; border-radius: 26px;
+    background: #0a0c22; box-shadow: 0 30px 90px rgba(0,0,0,.6);
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(80% 46% at 100% 0%, color-mix(in srgb, var(--a) 80%, transparent), transparent 70%),
+      radial-gradient(75% 40% at 0% 38%, color-mix(in srgb, var(--b) 44%, transparent), transparent 70%),
+      radial-gradient(90% 40% at 80% 104%, color-mix(in srgb, var(--c) 50%, transparent), transparent 70%);
+  }
+  .in-card { position: absolute; inset: 0; padding: 12cqw 7cqw 11cqw; display: flex; flex-direction: column; z-index: 2; }
+
+  /* new year decor */
+  .garland { position: absolute; left: 0; top: 0; width: 100%; z-index: 3; }
+  .bulb { animation: twinkle 1.8s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .35; } }
+  .snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .snow i { position: absolute; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+  .snow i.star { background: none; font-style: normal; color: #dff2ff; line-height: 1; }
+  @keyframes fall { from { transform: translate(0, -8cqh); } 50% { transform: translate(3cqw, 6cqh); } to { transform: translate(0, 20cqh); opacity: 0; } }
+  .drift { position: absolute; left: 0; bottom: 0; width: 100%; z-index: 1; }
+
+  .kicker { display: flex; align-items: center; gap: 2cqw; font-size: 2.7cqw; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; opacity: .9; }
+  .kicker i { width: 8cqw; height: 1cqw; border-radius: 1cqw; background: linear-gradient(90deg,#ff4d6d,#ffb000,#ffe34d,#45e08a,#3fb6ff,#9b6bff); }
+  h1, h2, .num { font-family: Unbounded, "Avenir Next", sans-serif; font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-size: 6.5cqw; line-height: 1.14; margin-top: 3.5cqw; }
+  .grad { background: linear-gradient(95deg, #fff 0%, var(--c) 55%, var(--b) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ghost { position: absolute; right: -2cqw; top: 8cqw; font: 800 28cqw/1 Unbounded, "Avenir Next", sans-serif; color: transparent; -webkit-text-stroke: .35cqw rgba(255,255,255,.12); }
+
+  .list { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 2cqw; margin: 2.5cqw 0; }
+  .item { display: grid; grid-template-columns: 10cqw 1fr; gap: 3cqw; align-items: center; padding: 2.2cqw 3cqw;
+    background: linear-gradient(120deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); border: 1px solid rgba(255,255,255,.17); border-radius: 3.6cqw; }
+  .ico { width: 10cqw; height: 10cqw; border-radius: 50%; display: grid; place-items: center; position: relative;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75), transparent 28%), linear-gradient(135deg, var(--a), var(--b));
+    box-shadow: 0 1.5cqw 4cqw color-mix(in srgb, var(--a) 55%, transparent); }
+  .ico::before { content: ""; position: absolute; top: -1.3cqw; left: 50%; width: 3cqw; height: 1.8cqw; margin-left: -1.5cqw; border-radius: .5cqw; background: linear-gradient(#ffe9a8, #d9a93e); }
+  .ico svg { width: 5.6cqw; height: 5.6cqw; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .item b { display: block; font-size: 3.35cqw; line-height: 1.24; font-weight: 800; }
+  .item span { display: block; font-size: 2.35cqw; line-height: 1.35; margin-top: .6cqw; color: rgba(255,255,255,.72); font-weight: 600; }
+  .item em { font-style: normal; color: var(--c); font-weight: 800; }
+  .dense { gap: 1.7cqw; margin: 1.5cqw 0; }
+  .dense .item { padding: 1.4cqw 2.8cqw; grid-template-columns: 8.4cqw 1fr; }
+  .dense .ico { width: 8.4cqw; height: 8.4cqw; }
+  .dense .ico svg { width: 4.8cqw; height: 4.8cqw; }
+  .dense .item b { font-size: 3cqw; }
+  .dense .item span { font-size: 2.15cqw; margin-top: .3cqw; }
+  .foot { font-size: 2.15cqw; line-height: 1.45; color: rgba(255,255,255,.62); font-weight: 600; }
+
+  .festive .in-card { padding-bottom: 24cqw; }
+  .orbit { width: 100%; flex: 1; min-height: 0; margin: 2cqw 0; }
+  h1 { font-size: 9.6cqw; line-height: 1.1; }
+  .sub { font-size: 3.6cqw; line-height: 1.45; margin-top: 3cqw; color: rgba(255,255,255,.82); font-weight: 600; }
+
+  .hero { margin-top: 5cqw; }
+  .num { font-size: 23cqw; line-height: 1.05; }
+  .hero p { font-size: 3.8cqw; font-weight: 700; margin-top: 1cqw; }
+  .chart { display: flex; align-items: flex-end; gap: .75cqw; height: 36cqw; margin-top: 7cqw; }
+  .bar { flex: 1; border-radius: 1cqw 1cqw .3cqw .3cqw; background: linear-gradient(180deg, #fff 0 1.2cqw, var(--c) 1.2cqw, color-mix(in srgb, var(--a) 70%, transparent)); }
+  .bar.top { background: linear-gradient(180deg, #ffe58a, #ffb000); box-shadow: 0 0 4cqw #ffd34d; }
+  .bar.live { opacity: .35; }
+  .axis { display: flex; justify-content: space-between; font-size: 2.3cqw; opacity: .65; margin-top: 2cqw; font-weight: 700; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; margin-top: auto; margin-bottom: 3cqw; }
+  .tile { padding: 3.4cqw 4cqw; border-radius: 4cqw; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.17); }
+  .tile .num { font-size: 8cqw; }
+  .tile span { display: block; font-size: 2.7cqw; font-weight: 700; opacity: .78; margin-top: .6cqw; }
+
+  .chips { flex: 1; display: flex; flex-wrap: wrap; align-content: center; gap: 2.2cqw; margin: 3cqw 0; }
+  .chip { padding: 2.2cqw 3.4cqw; border-radius: 10cqw; font-size: 3.1cqw; font-weight: 700; background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.22); }
+  .chip.hot { background: linear-gradient(110deg, var(--a), var(--b)); border-color: transparent; }
+
+  .thanks { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2cqw; }
+  .thanks div { font: 600 4.2cqw/1.3 Unbounded, "Avenir Next", sans-serif; padding-left: 4cqw; border-left: 1cqw solid; }
+
+  .anim { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .in .anim { opacity: 1; transform: none; }
+  .bar { transform-origin: bottom; transform: scaleY(0); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .in .bar { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .anim, .bar { transition: none; } .bulb, .snow i { animation: none; } }
+
+  /* ?card=N renders one card at full window width, for PNG export */
+  body.export section { display: none; }
+  body.export section.shown { display: block; height: auto; }
+  body.export .card { width: 1080px; height: 1920px; border-radius: 0; box-shadow: none; }
+  body.export .anim, body.export .bar { transition: none; }
+  body.export .bulb, body.export .snow i { animation: none; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="keypad" viewBox="0 0 24 24"><path d="M6 5h.01M12 5h.01M18 5h.01M6 10h.01M12 10h.01M18 10h.01M6 15h.01M12 15h.01M18 15h.01M12 20h.01" stroke-width="3"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/><path d="M8 10.5h8M8 14h5"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16V8m-3.5 3.5L12 8l3.5 3.5"/></symbol>
+  <symbol id="id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.6-2 4.8-2 5.4 0M14 10h4M14 14h3"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="m20 11-8.2 8.2a5 5 0 0 1-7-7l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4L15 6.8"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2ZM10 21h4"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="vm" viewBox="0 0 24 24"><circle cx="6" cy="10" r="4"/><circle cx="18" cy="10" r="4"/><path d="M6 14h12"/></symbol>
+  <symbol id="head" viewBox="0 0 24 24"><path d="M4 16v-4a8 8 0 0 1 16 0v4"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6V3Z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+</svg>
+
+<!-- cover -->
+<section><div class="card" style="--a:#4b3bd6;--b:#d9366f;--c:#2fbf8f"><div class="in-card">
+  <div class="kicker anim"><i></i>Rainbow Dash · 2026</div>
+  <svg class="orbit anim" viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <radialGradient id="planet" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c4f1ff"/><stop offset=".45" stop-color="#4f7bff"/><stop offset="1" stop-color="#1d1260"/></radialGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeeb0"/><stop offset="1" stop-color="#c8912b"/></linearGradient>
+      <clipPath id="ball"><circle cx="200" cy="235" r="112"/></clipPath>
+    </defs>
+    <path d="M200 0V92" stroke="#ffe9a8" stroke-width="2"/>
+    <circle cx="200" cy="96" r="11" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <rect x="176" y="104" width="48" height="26" rx="6" fill="url(#gold)"/>
+    <circle cx="200" cy="235" r="112" fill="url(#planet)"/>
+    <g clip-path="url(#ball)" fill="none" stroke-width="9">
+      <path d="M80 236q120 46 240 0" stroke="#ff4d6d"/><path d="M80 247q120 46 240 0" stroke="#ff9f1c"/>
+      <path d="M80 258q120 46 240 0" stroke="#ffe34d"/><path d="M80 269q120 46 240 0" stroke="#45e08a"/>
+      <path d="M80 280q120 46 240 0" stroke="#3fb6ff"/><path d="M80 291q120 46 240 0" stroke="#9b6bff"/>
+    </g>
+    <g clip-path="url(#ball)" fill="#6fe0a0" opacity=".85">
+      <path d="M130 170q28-28 60-14 8 22-14 30-10 24-32 18-24-8-14-34Z"/>
+      <path d="M228 160q34-6 50 26-4 20-26 14-30-8-24-40Z"/>
+      <path d="M190 312q30-16 54 2-8 30-40 30-20-10-14-32Z"/>
+    </g>
+    <ellipse cx="160" cy="180" rx="24" ry="36" fill="#fff" opacity=".28" transform="rotate(35 160 180)"/>
+    <ellipse cx="200" cy="240" rx="175" ry="48" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="2 10" transform="rotate(-12 200 240)"/>
+    <g fill="#ffe58a"><path d="m58 150 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/><path d="m345 120 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="m330 320 6 15 15 6-15 6-6 15-6-15-15-6 15-6Z"/></g>
+  </svg>
+  <h1 class="anim">Что хорошего<br>мы сделали<br><span class="grad">для мира</span></h1>
+  <p class="sub anim">Год команды Unite Desktop, Web и Teams: что стало проще, доступнее и безопаснее для людей.</p>
+</div></div></section>
+
+<!-- Q1 -->
+<section><div class="card" style="--a:#2f7bff;--b:#7b4dff;--c:#5ee7ff"><div class="ghost">Q1</div><div class="in-card">
+  <div class="kicker anim"><i></i>Январь – март</div>
+  <h2 class="anim">Чтобы разговор<br><span class="grad">получался</span></h2>
+  <div class="list">
+    <div class="item anim"><div class="ico"><svg><use href="#rec"/></svg></div><div><b>Записывать разговор только тогда, когда нужно</b><span><em>Февраль</em> · Start и Pause записи прямо во время звонка</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#keypad"/></svg></div><div><b>Проходить голосовые меню и набирать цифры в разговоре на троих</b><span><em>Март</em> · DTMF при 183 Early Media и на 3-way звонках</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#chat"/></svg></div><div><b>Отправить SMS и картинку из Teams с телефона</b><span><em>Март</em> · SMS/MMS в Teams Mobile</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#screen"/></svg></div><div><b>Звонить с виртуального рабочего стола</b><span><em>Январь – март</em> · Azure VDI: от закрытой альфы к Open Beta</span></div></div>
+  </div>
+  <div class="foot anim">А ещё обновили Electron под капотом (март) и поправили Teams Mobile для Японии (январь).</div>
+</div></div></section>
+
+<!-- Q2 -->
+<section><div class="card" style="--a:#00a98f;--b:#1f7ae0;--c:#7dffb0"><div class="ghost">Q2</div><div class="in-card">
+  <div class="kicker anim"><i></i>Апрель – июнь</div>
+  <h2 class="anim">Работать там,<br><span class="grad">где удобно</span></h2>
+  <div class="list dense">
+    <div class="item anim"><div class="ico"><svg><use href="#screen"/></svg></div><div><b>Звонки и встречи внутри Azure Virtual Desktop</b><span><em>Май – июнь</em> · Azure VDI GA, включая Contact Center и Teams</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#keys"/></svg></div><div><b>Ответить на звонок, не бросая дела</b><span><em>Июнь</em> · горячие клавиши, первый выпуск за флагом</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#head"/></svg></div><div><b>Звонки в Teams из Citrix</b><span><em>Июнь</em> · Citrix VDI, вместе с Contact Center</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#chat"/></svg></div><div><b>Клиенты в Европе могут писать компании в WhatsApp</b><span><em>Апрель – июнь</em> · Company Messaging для EMEA, closed beta</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#up"/></svg></div><div><b>Перейти на другой тариф или бренд</b><span><em>Апрель</em> · апгрейд с Express, миграции, переезд с Univerge Blue</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#globe"/></svg></div><div><b>Unite пришёл в Мексику</b><span><em>Май</em> · новая страна Mexico IPN</span></div></div>
+  </div>
+  <div class="foot anim">А ещё обновили Angular (апрель).</div>
+</div></div></section>
+
+<!-- Q3 -->
+<section><div class="card" style="--a:#a43cf0;--b:#ff4d8d;--c:#ffc46b"><div class="ghost">Q3</div><div class="in-card">
+  <div class="kicker anim"><i></i>Июль – сентябрь</div>
+  <h2 class="anim">Понимать, кто звонит,<br><span class="grad">и не отвлекаться</span></h2>
+  <div class="list dense">
+    <div class="item anim"><div class="ico"><svg><use href="#id"/></svg></div><div><b>Сразу видеть, кто звонит в клинику</b><span><em>Июль</em> · контекст из NexHealth в Desktop и Teams</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#chat"/></svg></div><div><b>Бизнес в EMEA общается с клиентами в WhatsApp</b><span><em>Август</em> · запуск Company Messaging</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#clip"/></svg></div><div><b>Договоры, фото и скриншоты прямо в переписке</b><span><em>Август</em> · приложения готовы к вложениям и usernames WhatsApp</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#keys"/></svg></div><div><b>Горячие клавиши теперь для всех</b><span><em>Август</em> · Hotkeys GA в Unite Desktop</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#bell"/></svg></div><div><b>Свой рингтон и тишина в open space</b><span><em>Август</em> · в Teams входящий не крадёт фокус, звук можно выключить</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#keypad"/></svg></div><div><b>Набрать внутренний номер без лишней проверки</b><span><em>Июль</em> · для коллег из Японии</span></div></div>
+  </div>
+  <div class="foot anim">Вложения и usernames WhatsApp включаются на стороне сервиса отдельным запуском.</div>
+</div></div></section>
+
+<!-- Q4 -->
+<section><div class="card" style="--a:#c72c48;--b:#1f8f63;--c:#ffd35c"><div class="ghost">Q4</div><div class="in-card">
+  <div class="kicker anim"><i></i>Октябрь – декабрь</div>
+  <h2 class="anim">Безопаснее<br><span class="grad">и доступнее</span></h2>
+  <div class="list dense">
+    <div class="item anim"><div class="ico"><svg><use href="#laptop"/></svg></div><div><b>Работает на ARM-ноутбуках и новой macOS</b><span><em>Октябрь</em> · Windows ARM и macOS 27</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#eye"/></svg></div><div><b>Видеть непрочитанное и знать, кто прочитал</b><span><em>Октябрь – ноябрь</em> · чаты, Read by, голосовая почта</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#shield"/></svg></div><div><b>Защитили звонки и переписку от перехвата</b><span><em>Ноябрь</em> · ответ на компрометацию центров сертификации</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#vm"/></svg></div><div><b>Сообщения, оставленные группе, слышит команда</b><span><em>Ноябрь</em> · Hunt Group Voicemails</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#head"/></svg></div><div><b>Лучше звук на виртуальных рабочих столах</b><span><em>Ноябрь</em> · Omnissa Horizon audio redirection</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#doc"/></svg></div><div><b>Писать клиентам в WhatsApp по шаблонам</b><span><em>Декабрь</em> · Templates, первая версия на Desktop</span></div></div>
+    <div class="item anim"><div class="ico"><svg><use href="#moon"/></svg></div><div><b>Меньше устают глаза вечером</b><span><em>Декабрь</em> · Dark Mode, Open Beta</span></div></div>
+  </div>
+  <div class="foot anim">А ещё вернули правильное время пользователям в British Columbia, Alberta и Manitoba.</div>
+</div></div></section>
+
+<!-- numbers -->
+<section><div class="card" style="--a:#3b5bff;--b:#00b5d8;--c:#8affd2"><div class="in-card">
+  <div class="kicker anim"><i></i>За этим стоит</div>
+  <div class="hero anim"><div class="num grad">1 754</div><p>story points за год</p></div>
+  <div class="chart" id="chart"></div>
+  <div class="axis"><span>январь · спринт #1</span><span>декабрь · #25</span></div>
+  <div class="tiles">
+    <div class="tile anim"><div class="num">811</div><span>закрытых задач</span></div>
+    <div class="tile anim"><div class="num">72</div><span>SP за спринт в среднем</span></div>
+    <div class="tile anim"><div class="num">88</div><span>SP: рекорд, спринт #24</span></div>
+    <div class="tile anim"><div class="num">153</div><span>из задач были багами</span></div>
+  </div>
+  <div class="foot anim">Jira, спринты RD на 22 декабря. Среднее по 24 закрытым спринтам, #25 ещё идёт.</div>
+</div></div></section>
+
+<!-- lab day -->
+<section><div class="card" style="--a:#d8286b;--b:#6b45e8;--c:#ffe566"><div class="in-card">
+  <div class="kicker anim"><i></i>Lab Day</div>
+  <h2 class="anim" style="font-size:7.8cqw">75 тикетов<br><span class="grad">«а что если?»</span></h2>
+  <div class="chips">
+    <span class="chip hot anim">Copy to dial</span>
+    <span class="chip anim">Перевод сообщений</span>
+    <span class="chip anim">Отложенная отправка</span>
+    <span class="chip hot anim">Read by</span>
+    <span class="chip anim">VIP, которые пробивают DND</span>
+    <span class="chip anim">Focus mode</span>
+    <span class="chip anim">Свои стикеры</span>
+    <span class="chip anim">Напомнить о сообщении</span>
+    <span class="chip hot anim">Только непрочитанные</span>
+    <span class="chip anim">Unite на Tauri</span>
+    <span class="chip anim">MCP-сервер для Unite</span>
+    <span class="chip anim">Поиск текста на картинках</span>
+    <span class="chip anim">AI to-do из сообщений</span>
+    <span class="chip hot anim">Тёмная тема</span>
+    <span class="chip anim">Папки для чатов</span>
+    <span class="chip anim">Закреплённые сообщения</span>
+  </div>
+  <div class="foot anim">Яркие уже дошли до пользователей или стали проектами квартала.</div>
+</div></div></section>
+
+<!-- finale -->
+<section><div class="card" style="--a:#b8243f;--b:#127a5a;--c:#ffb14a"><div class="in-card">
+  <div class="kicker anim"><i></i>В итоге</div>
+  <h2 class="anim">Кому-то стало<br><span class="grad">чуть проще жить</span></h2>
+  <div class="thanks">
+    <div class="anim" style="border-color:#ff4d6d">Тем, кто весь день на звонках</div>
+    <div class="anim" style="border-color:#ff9f1c">Клиникам с NexHealth</div>
+    <div class="anim" style="border-color:#ffe34d">Бизнесу и клиентам в EMEA</div>
+    <div class="anim" style="border-color:#45e08a">Тем, кто работает в VDI</div>
+    <div class="anim" style="border-color:#3fb6ff">Командам с общей линией</div>
+    <div class="anim" style="border-color:#9b6bff">Тем, кто сидит в чатах допоздна</div>
+  </div>
+  <h1 class="anim" style="font-size:7.4cqw">С Новым годом,<br><span class="grad">Rainbow Dash!</span></h1>
+  <p class="sub anim" style="margin-bottom:4cqw">Пусть в 2027 звонки будут чистыми, а релизы спокойными.</p>
+  <div class="foot anim">Многое сделано вместе с бэкендом, Contact Center и другими командами.</div>
+</div></div></section>
+
+<script>
+  const sprints = [75,81,80,68,82,79,51,65,84,77,66,74,57,73,65,75,52,63,83,51,78,84,74,88,29];
+  const chart = document.getElementById('chart');
+  sprints.forEach((sp, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar' + (sp === 88 ? ' top' : '') + (i === sprints.length - 1 ? ' live' : '');
+    bar.style.height = sp / 88 * 100 + '%';
+    bar.style.transitionDelay = i * 30 + 'ms';
+    bar.title = `#${i + 1}: ${sp} SP`;
+    chart.appendChild(bar);
+  });
+
+  // seeded, so every PNG export has the same snow
+  let seed = 7;
+  const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647;
+  const colors = ['#ff4d6d', '#ffb000', '#ffe34d', '#45e08a', '#3fb6ff', '#b58bff'];
+
+  const garland = () => {
+    let wire = 'M0 8', bulbs = '';
+    for (let s = 0; s < 4; s++) {
+      wire += ` Q${s * 100 + 50} 44 ${s * 100 + 100} 8`;
+      [.2, .5, .8].forEach((t, k) => {
+        const x = s * 100 + t * 100, y = 8 + 72 * t * (1 - t), n = s * 3 + k, color = colors[n % colors.length];
+        bulbs += `<g class="bulb" style="animation-delay:${n % 3 * .6}s"><circle cx="${x}" cy="${y + 11}" r="11" fill="${color}" opacity=".22"/>
+          <rect x="${x - 2.5}" y="${y}" width="5" height="6" fill="#3c6b55"/><ellipse cx="${x}" cy="${y + 11}" rx="5" ry="6.5" fill="${color}"/></g>`;
+      });
+    }
+    return `<svg class="garland" viewBox="0 0 400 52" aria-hidden="true"><path d="${wire}" fill="none" stroke="#3c6b55" stroke-width="2"/>${bulbs}</svg>`;
+  };
+
+  const tree = (x, y, size) => `<g transform="translate(${x} ${y}) scale(${size})">
+    <rect x="-3" y="-6" width="6" height="8" fill="#7a4a2b"/>
+    <path d="M0-52 13-32H6L20-16H11L26-5H-26L-11-16H-20L-6-32H-13Z" fill="#1f8a63"/>
+    <path d="m0-62 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z" fill="#ffd34d"/>
+    <circle cx="-6" cy="-26" r="2.4" fill="#ff4d6d"/><circle cx="8" cy="-18" r="2.4" fill="#ffe34d"/><circle cx="-13" cy="-9" r="2.4" fill="#3fb6ff"/><circle cx="12" cy="-8" r="2.4" fill="#ff9f1c"/></g>`;
+
+  const drift = festive => `<svg class="drift" viewBox="0 0 400 90" aria-hidden="true">
+    <path d="M0 62Q60 44 130 62T270 62 400 54V90H0Z" fill="#cfe4ff" opacity=".55"/>
+    ${festive ? tree(350, 68, 1.15) + tree(314, 70, .7) + tree(40, 68, .8) : tree(376, 66, .55)}
+    <path d="M0 74Q80 60 170 74T400 68V90H0Z" fill="#f4f9ff"/></svg>`;
+
+  const snow = () => {
+    let flakes = '';
+    for (let i = 0; i < 46; i++) {
+      const star = i % 9 === 0, size = star ? 2.4 + rnd() * 2 : .4 + rnd() * .9;
+      const style = `left:${rnd() * 98}%;top:${rnd() * 94}%;opacity:${.2 + rnd() * .55};animation-duration:${7 + rnd() * 8}s;animation-delay:-${rnd() * 12}s;`;
+      flakes += star ? `<i class="star" style="${style}font-size:${size}cqw">❄\uFE0E</i>` : `<i style="${style}width:${size}cqw;height:${size}cqw"></i>`;
+    }
+    return `<div class="snow" aria-hidden="true">${flakes}</div>`;
+  };
+
+  const slides = [...document.querySelectorAll('section')];
+  slides.forEach((slide, n) => {
+    const festive = n === 0 || n === slides.length - 1;
+    const card = slide.querySelector('.card');
+    card.classList.toggle('festive', festive);
+    card.insertAdjacentHTML('beforeend', snow() + garland() + drift(festive));
+    slide.querySelectorAll('.anim').forEach((el, i) => el.style.transitionDelay = i * 80 + 'ms');
+  });
+
+  const only = Number(new URLSearchParams(location.search).get('card'));
+  if (only) {
+    document.body.classList.add('export');
+    slides[only - 1].classList.add('shown', 'in');
+  } else {
+    const seen = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .45 });
+    slides.forEach(s => seen.observe(s));
+    addEventListener('keydown', e => {
+      const step = ['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key) ? 1 : ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key) ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const current = Math.round(scrollY / innerHeight);
+      slides[Math.min(slides.length - 1, Math.max(0, current + step))].scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+</script>
+</body>
+</html>
